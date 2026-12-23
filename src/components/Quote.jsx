@@ -6,7 +6,7 @@ import { ArrowRightIcon } from "lucide-react";
 
 const Quote = () => {
   return (
-    <Section hex="#0e0e0e">
+    <Section hex="var(--dark)">
       <Feature
         title="Get An Instant Quote"
         content="You shouldn't break the bank to move freight across the country. Use our simple quote estimator to find out how much it'd cost you to ship with us"

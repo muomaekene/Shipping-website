@@ -3,16 +3,22 @@ import Footer from "./Footer";
 
 import styled from "styled-components";
 
-const Layout = ({ children }) => {
+const Layout = ({ children, title }) => {
   return (
-    <Main>
+    <>
       <Header />
-      <div className="page-content">{children}</div>
+      <main>
+        {title && <PageTitle>{title}</PageTitle>}
+        {children}
+      </main>
       <Footer />
-    </Main>
+    </>
   );
 };
 
 export default Layout;
 
-const Main = styled.main``;
+const PageTitle = styled.h1`
+  padding: var(--space) var(--gutter);
+  background: #f5f7fb;
+`;

@@ -1,5 +1,3 @@
-import { devices } from "../utils/breakpoints";
-
 import styled from "styled-components";
 
 const Numbers = () => {
@@ -26,26 +24,19 @@ const Numbers = () => {
 export default Numbers;
 
 const Container = styled.div`
-  margin: 30px 0;
   display: flex;
-  gap: 35px;
+  justify-content: space-between;
+  max-width: 28rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ffffff30;
 
   .number {
-    color: #f5f7ff;
-    font-size: 22px;
-    font-family: "REM", sans-serif;
-
-    @media ${devices.laptop} {
-      font-size: 24px;
-    }
-
-    @media ${devices.laptopL} {
-      font-size: 26px;
-    }
+    font: 600 clamp(1.2rem, 2.3vw, 1.8rem)/1.3 var(--display);
   }
 
   .desc {
-    color: #c1c1c6;
-    font-size: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem);
+    color: #ced7e6;
+    font-size: clamp(0.8rem, 1.3vw, 1rem);
   }
 `;

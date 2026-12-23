@@ -1,95 +1,122 @@
+import { MapPinned, MessagesSquare, Users } from "lucide-react";
+import styled from "styled-components";
 import Section from "./Section";
 import SectionTitle from "./SectionTitle";
 import BodyContent from "./BodyContent";
 import ButtonLink from "./ButtonLink";
-
 import seaport from "../images/seaport.jpg";
 
-import { devices } from "../utils/breakpoints";
-import styled from "styled-components";
-
-const About = () => {
+export default function About() {
   return (
     <Section>
-      <Flex>
-        <div className="flex-item-1">
-          <img src={seaport} alt="Ship at seaport" />
+      <Overview>
+        <figure>
+          <img src={seaport} alt="Freight operations at a seaport" loading="lazy" />
+          <figcaption>
+            <Users size={32} aria-hidden="true" />
+            <strong>50+</strong>
+            U.S. team members
+          </figcaption>
+        </figure>
+
+        <div>
+          <p className="eyebrow">About Expedit</p>
+          <SectionTitle>From the port to your doorstep</SectionTitle>
+          <BodyContent>
+            Expedit Shipping Co. connects freight, warehousing and local delivery
+            across the United States. Our team works with a nationwide network
+            of partners to move everything from a single package to a store's
+            next shipment of inventory.
+          </BodyContent>
+          <ul>
+            <li>
+              <MapPinned aria-hidden="true" />
+              <div>
+                <h3>One plan for the whole trip</h3>
+                <p>We coordinate pickup, storage and final delivery so you can
+                  work with one team across each stage of the trip.</p>
+              </div>
+            </li>
+            <li>
+              <MessagesSquare aria-hidden="true" />
+              <div>
+                <h3>Help along the way</h3>
+                <p>Follow your shipment with a tracking code or contact our
+                  team if you have a question about a delivery.</p>
+              </div>
+            </li>
+          </ul>
+          <ButtonLink url="/about">More about Expedit</ButtonLink>
         </div>
-
-        <div className="flex-item-2">
-          <SectionTitle>
-            We Offer Seamless Freight and Distribution Services Backed by
-            Industry Experience
-          </SectionTitle>
-
-          <BodyContent>
-            EXPEDIT Shipping Co. is a trans-national shipping and truck services
-            company. We design and implement industry-leading solutions together
-            with our nationwide network of partners
-          </BodyContent>
-          <BodyContent>
-            With over 50+ dedicated employees working around the country, we
-            deliver operational excellence to provide viable solutions to the
-            most challenging supply chain questions. Therefore, most of our
-            clients see us as one of the best logistics companies in the United
-            States
-          </BodyContent>
-          <BodyContent>
-            Our focus on providing excellence and value to our customers is made
-            possible by our team of experts who bring passion to their work. We
-            are totally commited to meeting and exceeding our customers'
-            expectations
-          </BodyContent>
-
-          <ButtonLink url="/about" hex="#162a60">
-            Learn More
-          </ButtonLink>
-        </div>
-      </Flex>
+      </Overview>
     </Section>
   );
-};
+}
 
-export default About;
+const Overview = styled.div`
+  display: grid;
+  gap: var(--gap);
+  align-items: center;
 
-const Flex = styled.div`
-  display: block;
-
-  @media ${devices.tablet} {
+  figure {
+    position: relative;
+    min-height: clamp(17rem, 60vw, 25rem);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background: var(--dark);
     display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    align-items: end;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
   }
 
-  .flex-item-1 {
-    flex: 1;
-    margin-bottom: 20px;
-  }
-
-  .flex-item-2 {
-    flex: 1;
-  }
-
-  .top-title {
-    font-size: 16px;
-    color: #162a60;
-    margin-bottom: 5px;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-
-    @media ${devices.laptop} {
-      font-size: 17px;
-    }
-
-    @media ${devices.laptopL} {
-      font-size: 18px;
-    }
-  }
-
-  img {
-    display: block;
-    max-height: 100%;
+  img, figure::after {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figure::after {
+    content: "";
+    background: linear-gradient(transparent 30%, #08162bf5);
+  }
+
+  figcaption {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1rem;
+    color: white;
+    font-weight: 500;
+  }
+
+  figcaption svg {
+    grid-row: span 2;
+    box-sizing: content-box;
+    padding: 0.8rem;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  strong { font: 700 clamp(2rem, 3vw, 3rem)/1.1 var(--display); }
+
+  ul {
+    list-style: none;
+    display: grid;
+    gap: 1.2rem;
+    margin: 1.6rem 0 2rem;
+    color: var(--muted);
+  }
+
+  li { display: flex; gap: 1rem; }
+  li svg { flex: none; color: var(--accent); }
+  h3 { font-size: 1.125rem; color: var(--ink); margin-bottom: 0.4rem; }
+
+  @media (min-width: 56rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    figure { align-self: stretch; }
   }
 `;

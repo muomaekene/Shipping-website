@@ -1,75 +1,107 @@
+import { Truck, Plane, Ship, Warehouse, Timer, ShieldCheck, MapPin, Wallet } from "lucide-react";
+import styled from "styled-components";
 import Section from "./Section";
 import SectionTitle from "./SectionTitle";
-import SectionContent from "./SectionContent";
 import Service from "./Service";
 import ButtonLink from "./ButtonLink";
 
-import payIcon from "../images/pay.png";
-import locationIcon from "../images/location.png";
-import securityIcon from "../images/security.png";
-import transportIcon from "../images/transport.png";
+import truck from "../images/semi-truck-on-the-road.avif";
+import plane from "../images/cargo-plane.jpg";
+import ship from "../images/cargo-ship.jpeg";
+import warehouse from "../images/men-in-wharehouse.jpg";
 
-import { devices } from "../utils/breakpoints";
+const services = [
+  {
+    title: "Road freight",
+    icon: Truck,
+    image: truck,
+    description: "Move pallets and packages between suppliers, stores and customers by truck.",
+    preparation: "Share both ZIP codes, the pickup date and the weight of each pallet or package.",
+  },
+  {
+    title: "Air freight",
+    icon: Plane,
+    image: plane,
+    description: "Choose air transport for urgent orders, samples or spare parts with a tight deadline.",
+    preparation: "List the contents, packed dimensions and weight, plus the latest arrival date.",
+  },
+  {
+    title: "Ocean freight",
+    icon: Ship,
+    image: ship,
+    description: "Ship bulky goods or large inventory orders overseas when you can plan ahead.",
+    preparation: "Include the origin, destination, cargo volume and the date your goods will be ready.",
+  },
+  {
+    title: "Warehousing",
+    icon: Warehouse,
+    image: warehouse,
+    description: "Store goods between deliveries and distribute stock as your locations need it.",
+    preparation: "Estimate the number of pallets, how long you need storage and how often orders go out.",
+  },
+];
 
-import styled from "styled-components";
-
-const Services = () => {
+export default function Services() {
   return (
-    <Section>
-      <SectionTitle>Why Choose Us</SectionTitle>
-      <SectionContent>
-        We strive to make shipping easier, faster, secure and more convenient
-        for you. Trust us to handle your packages with the utmost care and get
-        them where they need to go - on time and in perfect condition
-      </SectionContent>
+    <Section hex="#f5f7fb">
+      <Intro>
+        <div>
+          <p className="eyebrow">Our services</p>
+          <SectionTitle>How will your freight travel?</SectionTitle>
+        </div>
+        <ButtonLink url="/services">View all services</ButtonLink>
+      </Intro>
       <Grid>
-        <Service
-          imgSrc={transportIcon}
-          imgAlt="icon of delivery van"
-          title="Speedy Delivery"
-          content="Your packages are delivered in the fastest time possible with utmost care"
-        />
-        <Service
-          imgSrc={securityIcon}
-          imgAlt="icon of cellphone with checkmark"
-          title="Secure Shipping"
-          content="We prioritise safety, so we verify your packages to ensure you're the receiver"
-        />
-        <Service
-          imgSrc={locationIcon}
-          imgAlt="icon of cellphone with location"
-          title="Full Tracking"
-          content="Track and monitor your packages in real-time and know when they'll arrive"
-        />
-        <Service
-          imgSrc={payIcon}
-          imgAlt="icon of cash being handed over"
-          title="Flexible Payments"
-          content="Can't access any of our secure payments options? We also accept cash"
-        />
+        {services.map((service) => (
+          <Service key={service.title} {...service} />
+        ))}
       </Grid>
-
-      <ButtonLink url="/services" hex="#162a60">
-        View All Services
-      </ButtonLink>
+      <Benefits>
+        <li><Timer aria-hidden="true" /> Speedy delivery</li>
+        <li><ShieldCheck aria-hidden="true" /> Recipient verification</li>
+        <li><MapPin aria-hidden="true" /> Real-time tracking</li>
+        <li><Wallet aria-hidden="true" /> Flexible payments</li>
+      </Benefits>
     </Section>
   );
-};
+}
 
-export default Services;
+const Intro = styled.div`
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+
+  h2 { margin-bottom: 0; }
+`;
 
 const Grid = styled.div`
   display: grid;
-  gap: 20px;
-  margin-bottom: 20px;
+  gap: 1.25rem;
 
-  @media ${devices.tablet} {
-    grid-auto-rows: 1fr;
-    grid-template-columns: 1fr 1fr;
+  @media (min-width: 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media ${devices.laptop} {
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 20px;
+  @media (min-width: 72rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+`;
+
+const Benefits = styled.ul`
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+  padding-top: 2rem;
+  font-weight: 600;
+
+  li { display: flex; align-items: center; gap: 0.7rem; }
+  svg { flex: none; color: var(--accent); }
+
+  @media (min-width: 36rem) { grid-template-columns: 1fr 1fr; }
+  @media (min-width: 66rem) { grid-template-columns: repeat(4, 1fr); }
 `;

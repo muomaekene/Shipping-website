@@ -1,7 +1,7 @@
 import Layout from "../components/Layout";
 
 const TrackerPage = () => {
-  return <Layout>Track your shipments</Layout>;
+  return <Layout title="Track your shipments" />;
 };
 
 export default TrackerPage;

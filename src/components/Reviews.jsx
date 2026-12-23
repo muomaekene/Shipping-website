@@ -19,11 +19,11 @@ const Reviews = () => {
     <Section>
       <SectionTitle>What our customers are saying</SectionTitle>
       <SectionContent>
-        Some of our satistified customers have reached out and told us how they
+        Some of our satisfied customers have reached out and told us how they
         felt about our services. Here are some of the reviews we got:
       </SectionContent>
 
-      <Grid>
+      <Grid tabIndex={0} aria-label="Customer reviews" role="region">
         <Review
           imgSrc={manSmiling1}
           imgAlt="Man 1"
@@ -56,7 +56,7 @@ const Reviews = () => {
         />
       </Grid>
 
-      <ButtonLink url="/services" hex="#162a60">
+      <ButtonLink url="/services">
         Leave A Review
       </ButtonLink>
     </Section>
@@ -70,12 +70,12 @@ const Grid = styled.div`
   grid-auto-flow: column;
   grid-auto-columns: 95%;
   gap: 16px;
-  margin-bottom: 10px;
+  margin-bottom: 1.5rem;
 
   overflow-x: auto;
-  /* scroll-snap-type: x mandatory; */
-  /* overscroll-behavior-inline: contain; */
-  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  & > article { scroll-snap-align: start; }
 
   padding: 5px 10px 10px 5px;
 

@@ -23,7 +23,7 @@ const Careers = () => {
             developing and connected world? Meet our people, see where we work
             and join a diverse, dynamic and growing organization that
             continually invests in advancing your skills and professional
-            opportunites while contributing something meaningful to the modern
+            opportunities while contributing something meaningful to the modern
             world
           </BodyContent>
           <BodyContent>
@@ -32,7 +32,7 @@ const Careers = () => {
             and see where you can come in
           </BodyContent>
 
-          <ButtonLink url="/careers" hex="#162a60">
+          <ButtonLink url="/careers">
             Find Opportunities
           </ButtonLink>
         </div>
@@ -50,24 +50,25 @@ const Careers = () => {
 export default Careers;
 
 const Flex = styled.div`
-  display: block;
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
 
   @media ${devices.tablet} {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-  }
-
-  @media ${devices.laptop} {
-    gap: 80px;
-  }
-
-  .flex-item-1 {
-    flex: 2;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .flex-item-2 {
-    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
   }
+
+  img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.85rem;
+  }
+
+  img:first-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
 `;

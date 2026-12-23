@@ -9,9 +9,7 @@ const Logo = () => {
 export default Logo;
 
 const Heading = styled(Link)`
-  font-size: 26px;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: #c7314d;
+  font: 800 1.65rem/1 var(--display);
+  letter-spacing: -0.055em;
+  color: #ff617b;
 `;

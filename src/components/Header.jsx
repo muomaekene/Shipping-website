@@ -19,7 +19,7 @@ const Header = () => {
 export default Header;
 
 const PageHeader = styled.header`
-  position: relative;
-  background: #0e0e0e;
-  position: sticky;
+
+  background: var(--dark);
+
 `;

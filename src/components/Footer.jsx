@@ -1,5 +1,4 @@
 import TopFooter from "./TopFooter";
-import { devices } from "../utils/breakpoints";
 import styled from "styled-components";
 
 const Footer = () => {
@@ -16,22 +15,14 @@ const Footer = () => {
 export default Footer;
 
 const PageFooter = styled.footer`
-  background: #0e0e0e;
+  background: var(--dark);
 `;
 
 const Paragraph = styled.p`
   padding: 20px;
   border-top: 1px solid #3a3c3d;
   width: 100%;
-  font-size: 18px;
-  color: #d1cfcf;
+  font-size: 0.9rem;
+  color: #cbd4e2;
   text-align: center;
-
-  @media ${devices.laptop} {
-    font-size: 17px;
-  }
-
-  @media ${devices.laptopL} {
-    font-size: 18px;
-  }
 `;

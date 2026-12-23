@@ -1,39 +1,29 @@
 import { Link } from "react-router-dom";
-import { devices } from "../utils/breakpoints";
-
+import { ArrowUpRight } from "lucide-react";
 import styled from "styled-components";
 
-const ButtonLink = ({ url, hex, children }) => {
+export default function ButtonLink({ url, children }) {
   return (
     <StyledLink to={url}>
-      <button style={{ color: hex }}>{children}</button>
+      {children} <ArrowUpRight size={18} aria-hidden="true" />
     </StyledLink>
   );
-};
-
-export default ButtonLink;
+}
 
 const StyledLink = styled(Link)`
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.85rem 1.3rem;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background 160ms;
 
-  button {
-    width: fit-content;
-    font-size: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem);
-    padding: 18px 30px;
-    background: transparent;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: ease all 0.3s;
-    border: 1px solid#2b4a88;
-    color: #304c83;
-
-    @media ${devices.laptopL} {
-      padding: 22px 40px;
-    }
-  }
-
-  :hover {
-    background: #2b4a88;
-    color: #fff !important;
-  }
+  &:hover { background: #a31d38; }
 `;

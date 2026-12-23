@@ -7,12 +7,12 @@ import styled from "styled-components";
 const Review = ({ name, comment, imgSrc, imgAlt }) => {
   return (
     <Article>
-      <div className="stars">
-        <img width="20" height="20" src={starIcon} alt="star icon" />
-        <img width="20" height="20" src={starIcon} alt="star icon" />
-        <img width="20" height="20" src={starIcon} alt="star icon" />
-        <img width="20" height="20" src={starIcon} alt="star icon" />
-        <img width="20" height="20" src={starIcon} alt="star icon" />
+      <div className="stars" role="img" aria-label="5 out of 5 stars">
+        <img width="20" height="20" src={starIcon} alt="" />
+        <img width="20" height="20" src={starIcon} alt="" />
+        <img width="20" height="20" src={starIcon} alt="" />
+        <img width="20" height="20" src={starIcon} alt="" />
+        <img width="20" height="20" src={starIcon} alt="" />
       </div>
 
       <ArticleContent>{comment}</ArticleContent>
@@ -30,8 +30,8 @@ const Review = ({ name, comment, imgSrc, imgAlt }) => {
 export default Review;
 
 const Article = styled.article`
-  border-radius: 6px;
-  padding: 40px 20px;
+  border-radius: 1rem;
+  padding: 1.6rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -51,7 +51,7 @@ const Article = styled.article`
 
   h4 {
     color: #162a60;
-    font-size: 20px;
+    font-size: 1rem;
     font-weight: 500;
   }
 
@@ -71,7 +71,7 @@ const Article = styled.article`
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 4px;
+      border-radius: 50%;
     }
   }
 `;

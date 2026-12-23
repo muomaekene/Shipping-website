@@ -14,7 +14,7 @@ const Feature = ({ title, content, buttonName, imgSrc, imgAlt, url }) => {
         <SectionTitle color="#f5f7ff">{title}</SectionTitle>
         <BodyContent color="#c1c1c6">{content}</BodyContent>
 
-        <ButtonLink url="/services" hex="#fff">
+        <ButtonLink url={url}>
           {buttonName}
         </ButtonLink>
       </div>
@@ -28,34 +28,13 @@ const Feature = ({ title, content, buttonName, imgSrc, imgAlt, url }) => {
 export default Feature;
 
 const Flex = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
 
   @media ${devices.tablet} {
-    flex-direction: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .section-body {
-    width: 100%;
-    margin-bottom: 30px;
-
-    @media ${devices.tablet} {
-      width: 50%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin-bottom: 0;
-    }
-  }
-
-  .section-image {
-    max-inline-size: 100%;
-    block-size: auto;
-    width: 100%;
-
-    @media ${devices.tablet} {
-      width: 50%;
-    }
-  }
+  img { max-height: 23rem; object-fit: contain; }
 `;

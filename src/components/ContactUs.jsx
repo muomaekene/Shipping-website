@@ -1,91 +1,64 @@
-import Section from "./Section";
+import { Mail, Phone } from "lucide-react";
+import styled from "styled-components";
 import SectionTitle from "./SectionTitle";
 import BodyContent from "./BodyContent";
-import ArticleTitle from "./ArticleTitle";
 import ContactForm from "./ContactForm";
 
-import { devices } from "../utils/breakpoints";
+const email = "info@expedit.com";
 
-import styled from "styled-components";
-
-const ContactUs = () => {
+export default function ContactUs() {
   return (
-    <Section>
-      <Grid>
-        <div className="grid-item-1">
-          <SectionTitle>Our Team would be Happy to Hear From You</SectionTitle>
-
-          <BodyContent>
-            Have a question about our services or need assistance with your
-            shipment? Our dedicated team is here to help you every step of the
-            way. Reach out to us via email, phone, or our secure form and we'll
-            ensure your logistics needs are met with professionalism and care.
-          </BodyContent>
-          <Link>
-            <a href="/">info@expedit.com</a>
-          </Link>
-          <Link>
-            <a href="/">(723) 548-4843</a>
-          </Link>
-        </div>
-
-        <div className="grid-item-2">
-          <ArticleTitle>GET IN TOUCH</ArticleTitle>
-
-          <ContactForm />
-        </div>
-      </Grid>
-    </Section>
+    <Contact id="contact">
+      <div>
+        <span>Contact us</span>
+        <SectionTitle>How can we help?</SectionTitle>
+        <BodyContent>
+          Ask about our shipping services or get help with a delivery.
+          If you have a tracking number, include it in your message.
+        </BodyContent>
+        <a href={`mailto:${email}`}>
+          <Mail aria-hidden="true" size={21} /> {email}
+        </a>
+        <a href="tel:+17235484843">
+          <Phone aria-hidden="true" size={21} /> (723) 548-4843
+        </a>
+      </div>
+      <ContactForm email={email} />
+    </Contact>
   );
-};
+}
 
-export default ContactUs;
+const Contact = styled.section`
+  padding: var(--space) var(--gutter);
+  background: #f2f5fb;
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
 
-const Grid = styled.div`
-  display: block;
-  margin-top: 20px;
-
-  @media ${devices.tablet} {
-    display: grid;
-    grid-auto-rows: 1fr;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+  @media (min-width: 52rem) {
+    grid-template-columns: 2fr 3fr;
   }
 
-  @media ${devices.laptop} {
-    gap: 80px;
+  & > div > span {
+    display: block;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.8rem;
   }
-
-  .grid-item-1 {
-    display: flex;
-    flex-direction: column;
-    justify-self: right;
-    margin-bottom: 40px;
-  }
-
-  .grid-item-2 {
-    display: flex;
-    flex-direction: column;
-    justify-content: right;
-  }
-`;
-
-const Link = styled.p`
-  font-size: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem);
-  font-weight: 500;
-  margin-bottom: 10px;
-  width: fit-content;
 
   a {
-    color: #33365e;
-    text-decoration: none;
-  }
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: fit-content;
+    min-height: 3rem;
+    font-weight: 600;
+    font-size: var(--body);
 
-  :hover {
-    color: #3d528a;
-    text-decoration: underline;
-    text-decoration-color: #3d528a;
-    text-decoration-thickness: 1px;
-    text-underline-position: under;
+    svg { color: var(--accent); }
+    &:hover { text-decoration: underline; }
   }
 `;

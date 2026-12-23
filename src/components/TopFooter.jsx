@@ -4,7 +4,6 @@ import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { devices } from "../utils/breakpoints";
 
 import styled from "styled-components";
-import ArticleContent from "./ArticleContent";
 
 const TopFooter = () => {
   return (
@@ -17,7 +16,6 @@ const TopFooter = () => {
           freight across the United States
         </Paragraph>
 
-        <ArticleContent></ArticleContent>
 
         <LocationGroup>
           <Header>Our Location</Header>
@@ -78,7 +76,7 @@ const TopFooter = () => {
               <Link href="#">Work With Us</Link>
             </li>
             <li>
-              <Link href="#">Contact us</Link>
+              <Link href="/#contact">Contact us</Link>
             </li>
           </ul>
         </div>
@@ -136,94 +134,44 @@ const TopFooter = () => {
 export default TopFooter;
 
 const Container = styled.section`
-  padding: 40px 15px;
-  background: #0e0e0e;
-  display: flex;
-  flex-direction: column;
-
+  padding: var(--space) var(--gutter);
+  display: grid;
+  gap: var(--gap);
   @media ${devices.tablet} {
-    flex-direction: row;
+    grid-template-columns: 1fr 2fr;
   }
 
-  .footer-info {
-    width: 100%;
-    margin-bottom: 30px;
-
-    @media ${devices.tablet} {
-      width: 40%;
-      margin-right: 50px;
-    }
-
-    @media ${devices.laptop} {
-      width: 35%;
-    }
-
-    @media ${devices.laptopL} {
-      width: 30%;
-      margin-right: 60px;
-    }
-  }
-
-  .socials {
-    margin-top: 40px;
-    width: 100px;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  ul {
-    list-style-type: none;
-    li {
-      padding: 10px 0;
-    }
-  }
+  .socials { display: flex; gap: 1rem; margin-top: 1.25rem; }
+  ul { list-style: none; }
+  li { padding: 0.45rem 0; }
 `;
 
-const Header = styled.h4`
-  font-size: 24px;
-  color: #f5f7ff;
-  font-weight: 500;
-  margin-bottom: 10px;
+const Header = styled.h3`
+  font-size: 1.125rem;
+  color: white;
+  margin-bottom: 0.65rem;
 `;
 
 const Paragraph = styled.p`
-  font-size: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem);
-  color: #c1c1c6;
-  margin-top: 10px;
-  line-height: 1.5;
+  color: #cbd4e2;
+  margin-top: 0.6rem;
 `;
 
 const Link = styled.a`
-  font-size: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem);
-  color: #d1cfcf;
-  margin-top: 10px;
-  text-decoration: none;
+  color: #cbd4e2;
+  &:hover { text-decoration: underline; color: white; }
 `;
 
 const LocationGroup = styled.div`
-  margin-top: 40px;
+  margin-top: 2rem;
 `;
 
 const Grid = styled.div`
   display: grid;
-  grid-auto-rows: 1fr;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  margin-top: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
 
-  @media ${devices.tablet} {
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    margin-top: 0;
-  }
-
-  @media ${devices.laptop} {
-    grid-template-columns: 1fr 1fr 1fr;
-    margin-left: 40px;
-  }
-
-  @media ${devices.laptopL} {
-    gap: 70px;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+  @media (min-width: 70rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 `;

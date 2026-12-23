@@ -1,7 +1,7 @@
 import Layout from "../components/Layout";
 
 const AllBlogsPage = () => {
-  return <Layout>Read all our stories</Layout>;
+  return <Layout title="Read all our stories" />;
 };
 
 export default AllBlogsPage;

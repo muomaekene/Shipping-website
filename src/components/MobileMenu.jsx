@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 import { X } from "lucide-react";
@@ -6,9 +7,26 @@ import styled from "styled-components";
 import ButtonLink from "./ButtonLink";
 
 const MobileMenu = ({ showMenu, setShowMenu }) => {
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => setShowMenu(false);
+    const onKey = (event) => {
+      if (event.key === "Escape") close();
+    };
+    desktop.addEventListener("change", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [setShowMenu]);
+
   const menuToggle = () => {
     setShowMenu(!showMenu);
-    document.body.style.overflow = "auto";
+
   };
 
   return (
@@ -16,7 +34,7 @@ const MobileMenu = ({ showMenu, setShowMenu }) => {
       <div className="menu-top">
         <p>MENU</p>
 
-        <button onClick={menuToggle}>
+        <button autoFocus aria-label="Close menu" onClick={menuToggle}>
           <X size="30" strokeWidth="1.4" color="#000" />
         </button>
       </div>
@@ -45,7 +63,8 @@ export default MobileMenu;
 
 const Container = styled.div`
   width: 100%;
-  height: 100vh;
+  inset: 0;
+  overflow: auto;
   position: fixed;
   top: 0;
   z-index: 666;
@@ -84,7 +103,7 @@ const Container = styled.div`
     width: 100%;
   }
 
-  a {
+  li a {
     color: #2a3f68;
     display: flex;
     align-items: center;

@@ -1,5 +1,5 @@
-const ErrorPage = () => {
-  return <div>Page Not FOUND!</div>;
-};
+import Layout from "../components/Layout";
 
-export default ErrorPage;
+export default function ErrorPage() {
+  return <Layout title="Page not found" />;
+}

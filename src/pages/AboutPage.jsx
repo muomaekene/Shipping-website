@@ -1,7 +1,7 @@
 import Layout from "../components/Layout";
 
 const AboutPage = () => {
-  return <Layout>About Us</Layout>;
+  return <Layout title="About Us" />;
 };
 
 export default AboutPage;

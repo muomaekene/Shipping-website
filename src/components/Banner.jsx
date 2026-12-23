@@ -12,25 +12,25 @@ const Banner = () => {
   return (
     <Container>
       <article className="banner-article">
-        <h2 className="banner-title">
+        <h1 className="banner-title">
           Swift Solutions, <br />
           Seamless Services, <br />
           Tailored For You
-        </h2>
-        <BodyContent color="#c1c1c6">
+        </h1>
+        <BodyContent color="#ced7e6">
           With our state-of-the-art logistics network and experienced team, we
           offer a comprehensive range of services tailored to your business
         </BodyContent>
 
-        <ButtonLink url="/services" hex="#fff">
-          Explore More
+        <ButtonLink url="/services">
+          Explore services
         </ButtonLink>
 
         <Numbers />
       </article>
       <BannerImage
         imgSrc={truckIllustration}
-        imgAlt="Illustration of track with a driver in it"
+        imgAlt="Delivery truck and driver"
       />
     </Container>
   );
@@ -38,39 +38,20 @@ const Banner = () => {
 
 export default Banner;
 
-const Container = styled.article`
-  display: flex;
-  flex-direction: column;
-  padding: 15px;
-  background: #0e0e0e;
+const Container = styled.section`
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding: var(--space) var(--gutter);
+  background: var(--dark);
+  color: white;
+
+  h1 { margin-bottom: 1.25rem; }
+  p { max-width: 46ch; }
 
   @media ${devices.tablet} {
-    flex-direction: row;
-  }
-
-  @media ${devices.laptop} {
-    padding: 0 15px;
-    height: calc(100vh - 80px);
-  }
-
-  .banner-article {
-    display: flex;
-    flex-direction: column;
-
-    @media ${devices.tablet} {
-      width: 50%;
-    }
-  }
-
-  .banner-title {
-    font-family: "REM", sans-serif;
-    font-size: 36px;
-    color: #f5f7ff;
-    margin-bottom: 10px;
-
-    @media ${devices.laptop} {
-      font-size: 46px;
-      width: 90%;
-    }
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1rem;
+    h1 { font-size: clamp(2rem, 4.15vw, 3.65rem); }
   }
 `;

@@ -3,11 +3,7 @@ import Layout from "../components/Layout";
 
 const BlogContentPage = () => {
   const { id } = useParams();
-  return (
-    <Layout>
-      Read story <i>{id}</i>
-    </Layout>
-  );
+  return <Layout title={`Read story ${id}`} />;
 };
 
 export default BlogContentPage;
